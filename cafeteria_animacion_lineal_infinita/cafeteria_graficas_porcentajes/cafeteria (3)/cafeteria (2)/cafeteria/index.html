@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Sora Cafe</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- link de font awesome para iconos-->
+        <link rel="Stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+        <link rel="Stylesheet" href="estilo.css">
+        <link rel="shortcut icon" href="imagenes/logo.png" type="image/x-icon">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+    <body>
+        <!--encabezado-->
+        <header>
+            <nav class="navbar section-content">
+                <a href="#" class="nav-logo">
+                    <img src="imagenes/logo.png" alt="Logo" class="logo">
+                    <h2 class="logo-text"> Sora Café</h2>
+                </a>
+                <ul class="nav-menu">
+                    <button id="menu-close-button" class="fas fa-times"></button>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="producto.html" class="nav-link">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Nosotros.html" class="nav-link">Nosotros</a>
+                    </li>                    
+                    <li class="nav-item">
+                        <a href="contacto.html" class="nav-link">Contacto</a>
+                    </li>
+                </ul>
+                <div class="nav-acciones">
+                    <button id="menu-open-button" class="fas fa-bars"></button>
+                    <a href="login.html" class="admin-boton" aria-label="Iniciar sesión de administrador" title="Administrador">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+</div>
+            </nav>
+        </header>
+        
+        <main>
+            <!--hero section-->
+        <div id="carouselExample" class="carousel slide portada-carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="imagenes/portada1.png" class="d-block w-100 portada-img" alt="Portada de Sora Café">
+                </div>
+                <div class="carousel-item">
+                    <img src="imagenes/portada2.png" class="d-block w-100 portada-img" alt="Portada de Sora Café">
+                </div>
+                <div class="carousel-item">
+                    <img src="imagenes/portada3.png" class="d-block w-100 portada-img" alt="Portada de Sora Café">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+            
+            <!-- video -->
+            <section class="video-section">
+                <div class="section-content">
+                    <div class="video-wrapper">   
+                        <br>  
+            <video width="640" height="360" controls>
+                <source src="video/coffee.mp4" type="video/mp4" class="video">
+            </video>
+                    </div>
+                    <div class="video-details">
+                        <h2 class="section-title">Información</h2>
+                        <p class="text">
+                        El café es una de las bebidas más consumidas y apreciadas en todo el mundo. Su sabor, 
+                        aroma y calidad dependen de factores como la variedad del grano, el lugar donde se cultiva, 
+                        el clima y el proceso de preparación.Entre las variedades más conocidas se encuentran 
+                        Café Arábica, Café Geisha y Café Típica, cada una con características particulares. 
+                        El Arábica destaca por su sabor suave y aromático, mientras que el Geisha es reconocido por 
+                        sus aromas y sabores complejos. Por otro lado, el Típica es una variedad tradicional que ha 
+                        sido cultivada en diferentes regiones cafeteras. En nuestra página podrás conocer más sobre 
+                        estas variedades, sus características y la importancia del café en nuestra culture. Descubre, 
+                        aprende y disfruta el fascinante mundo del café.
+                        </p>
+                    </div>
+                </div>
+            <!-- rubro -->
+            <center><h2 class="title">Rubro</h2>
+            <p>Gastronómico/Restauración y Cafetería</p></center>
+            </section>
+            
+            <!-- galeria -->           
+            <section class="menu-section">
+                <h2 class="section-title">Galeria</h2>
+                <br>
+                <div class="section-content">
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <img src ="imagenes/imag1.jpg" alt="Cafe arabica" class="menu-image">
+                            <h3 class="name">Café Arabica</h3>
+                            <p class="text">
+                                Se caracteriza por su sabor suave, aroma intenso y notas dulces o afrutadas, 
+                                además de contener menos cafeína que otras variedades como el robusta.
+                            </p>
+                        </li>
+                        <li class="menu-item">
+                            <img src ="imagenes/imag2.jpg" alt="Cafe geisha" class="menu-image">
+                            <h3 class="name">Café Geisha</h3>
+                            <p class="text">
+                                reconocida por su calidad excepcional y perfil sensorial único. Destaca por sus aromas florales,
+                                notas frutales y sabor delicado, siendo uno de los cafés más valorados y premiados en el mundo.
+                            </p>
+                        </li>
+                        <li class="menu-item">
+                            <img src ="imagenes/imag3.jpg" alt="Cafe typica" class="menu-image">
+                            <h3 class="name">Café Typica</h3>
+                            <p class="text">
+                                una de las variedades más antiguas y tradicionales de café Arábica. Se caracteriza por su sabor 
+                                equilibrado, dulzura agradable, acidez moderada y cuerpo suave.
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Clientes -->
+            <section class="cliente-section">
+            <h2 class="section-title">Clientes</h2>
+            <div class="section-content">
+            <ul class="cliente-list">
+            <li class="cliente-item">
+                <img src="imagenes/persona1.png" 
+                     alt="Mateo Ramírez Castillo" 
+                     class="cliente-image">
+                <h3 class="name">Mateo Ramírez Castillo</h3>
+                <p class="text">Excelente servicio y cafés de alta calidad. Recomendado!</p>
+            </li>
+            <li class="cliente-item">
+                <img src="imagenes/persona2.png" 
+                     alt="Valentina Torres Mendoza" 
+                     class="cliente-image">
+                <h3 class="name">Valentina Torres Mendoza</h3>
+                <p class="text">Increíble experiencia. Los cafés son deliciosos!</p>
+            </li>
+            <li class="cliente-item">
+                <img src="imagenes/persona3.png" 
+                     alt="Sebastián Vargas Salazar" 
+                     class="cliente-image">
+                <h3 class="name">Sebastián Vargas Salazar</h3>
+                <p class="text">Servicio excepcional y cafés de la más alta calidad.</p>
+            </li>
+        </ul>
+    </div>
+</section>
+            
+            <!-- Footer -->
+            <footer class="footer-section">
+                <div class="section-content">
+                    <a href="https://www.utp.edu.pe/">
+                    <img src="imagenes/logo utp.png" alt="Logo" class="footer-logo">
+                    </a>
+                    <a href="https://www.starbucks.pe/">
+                    <img src="imagenes/logo1.png" alt="Logo" class="footer-logo">
+                    </a>
+                    <a href="https://cafeteria.pe/">
+                    <img src="imagenes/logo2.png" alt="Logo" class="footer-logo">
+                    </a>
+                    <p class="copuright-text">Contacto: U24227403@utp.edu.pe</p>
+                    <p class="copuright-text">© 2026 Sora Cafe</p>
+                    <div class="social-link-list">
+                        <a href="https://www.facebook.com/" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://x.com/home" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                    
+                    <p class="policy-text">
+                        <a href="https://cafeteriainternacional.com/politica-de-privacidad/" class="policy-link">Privacidad Politica</a>
+                        <span class="separator">•</span>
+                        <a href="https://cosechacoffee.pe/policies/refund-policy?srsltid=AfmBOopEXAYx7BVnMv5aO9QBvUNhVPZ462VLCHfbfZvgKL2zDXzRB3tL" class="policy-link">Reembolso Politica</a>
+                    </p>
+                </div>
+            </footer>
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <script src="javaScript.js"></script>
+    </body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sora Cafe</title>
+        <link rel="Stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+        <link rel="Stylesheet" href="estilo.css">
+        <link rel="Stylesheet" href="productos.css">
+        <link rel="shortcut icon" href="imagenes/logo.png" type="image/x-icon">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+        <header>
+            <nav class="navbar section-content">
+                <a href="#" class="nav-logo">
+                    <img src="imagenes/logo.png" alt="Logo" class="logo">
+                    <h2 class="logo-text"> Sora Café</h2>
+                </a>
+                <ul class="nav-menu">
+                    <button id="menu-close-button" class="fas fa-times"></button>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="producto.html" class="nav-link">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Nosotros.html" class="nav-link">Nosotros</a>
+                    </li>                    
+                    <li class="nav-item">
+                        <a href="contacto.html" class="nav-link">Contacto</a>
+                    </li>
+                </ul>
+                <div class="nav-acciones">
+                    <button id="menu-open-button" class="fas fa-bars"></button>
+                    <a href="login.html" class="admin-boton" aria-label="Iniciar sesión de administrador" title="Administrador">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                    <button id="btn-carrito" class="carrito-boton" aria-label="Abrir carrito">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="carrito-contador" class="carrito-contador">0</span>
+                    </button>
+</div>
+</div>
+            </nav>
+        </header>
+        
+        <div id="carouselExample" class="carousel slide portada-carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="imagenes/portada_producto1.png" class="d-block w-100 portada-img" alt="Portada de Sora Café">
+                </div>
+            <div class="carousel-item">
+                    <img src="imagenes/portada_producto2.png" class="d-block w-100 portada-img" alt="Portada de Sora Café">
+            </div>
+            <div class="carousel-item">
+                    <img src="imagenes/portada_producto3.png" class="d-block w-100 portada-img" alt="Portada de Sora Café">
+            </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <!-- Cinta animada de promoción continua -->
+        <div class="cinta-promocional" aria-label="Promociones de Sora Café">
+            <div class="cinta-promocional-contenido">
+                <span>☕ SORA CAFÉ</span><span>✦ CALIDAD EN CADA TAZA</span><span>🎄 OFERTAS DE NAVIDAD</span><span>✦ DESCUBRE TU CAFÉ FAVORITO</span>
+                <span>☕ SORA CAFÉ</span><span>✦ CALIDAD EN CADA TAZA</span><span>🎄 OFERTAS DE NAVIDAD</span><span>✦ DESCUBRE TU CAFÉ FAVORITO</span>
+                <span>☕ SORA CAFÉ</span><span>✦ CALIDAD EN CADA TAZA</span><span>🎄 OFERTAS DE NAVIDAD</span><span>✦ DESCUBRE TU CAFÉ FAVORITO</span>
+                <span>☕ SORA CAFÉ</span><span>✦ CALIDAD EN CADA TAZA</span><span>🎄 OFERTAS DE NAVIDAD</span><span>✦ DESCUBRE TU CAFÉ FAVORITO</span>
+            </div>
+        </div>
+
+<main>
+    <section class="productos-section" id="productos">
+        <!-- Ofertas de Navidad -->
+<section class="ofertas-section" id="ofertas">
+    <div class="section-content">
+        <h2 class="section-title">
+            <i class="fa-solid fa-snowflake"></i> Ofertas de Navidad <i class="fa-solid fa-snowflake"></i>
+        </h2>
+        <p class="ofertas-subtitulo">Descuentos especiales por tiempo limitado, hasta el 31 de diciembre</p>
+
+        <div id="listaOfertas" class="ofertas-lista"></div>
+    </div>
+</section>
+        <div class="section-content">
+            <h1 class="section-title">Nuestros productos</h1>
+
+            <div class="filtros">
+                <input type="text" id="buscarNombre" placeholder="Buscar por nombre...">
+
+                <input type="number" id="buscarCodigo" placeholder="Buscar por código...">
+
+                <select id="buscarCategoria">
+                    <option value="">Todas las categorías</option>
+                </select>
+
+                <button id="limpiarFiltros" class="boton-filtro">Limpiar</button>
+            </div>
+
+            <p id="contador" class="contador"></p>
+
+            <div id="listaProductos" class="productos-lista"></div>
+        </div>
+    </section>
+            <!-- Footer -->
+            <footer class="footer-section">
+                <div class="section-content">
+                    <a href="https://www.utp.edu.pe/">
+                    <img src="imagenes/logo utp.png" alt="Logo" class="footer-logo">
+                    </a>
+                    <a href="https://www.starbucks.pe/">
+                    <img src="imagenes/logo1.png" alt="Logo" class="footer-logo">
+                    </a>
+                    <a href="https://cafeteria.pe/">
+                    <img src="imagenes/logo2.png" alt="Logo" class="footer-logo">
+                    </a>
+                    <p class="copuright-text">Contacto: U24227403@utp.edu.pe</p>
+                    <p class="copuright-text">© 2026 Sora Cafe</p>
+                    <div class="social-link-list">
+                        <a href="https://www.facebook.com/" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://x.com/home" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                    
+                    <p class="policy-text">
+                        <a href="https://cafeteriainternacional.com/politica-de-privacidad/" class="policy-link">Privacidad Politica</a>
+                        <span class="separator">•</span>
+                        <a href="https://cosechacoffee.pe/policies/refund-policy?srsltid=AfmBOopEXAYx7BVnMv5aO9QBvUNhVPZ462VLCHfbfZvgKL2zDXzRB3tL" class="policy-link">Reembolso Politica</a>
+                    </p>
+                </div>
+            </footer>
+</main>
+<!-- Fondo oscuro detrás del carrito -->
+<div id="carrito-overlay" class="carrito-overlay"></div>
+
+<!-- Ventana del carrito -->
+<aside id="carrito-panel" class="carrito-panel" aria-label="Carrito de compras">
+    <div class="carrito-cabecera">
+        <h2><i class="fa-solid fa-cart-shopping"></i> Mi carrito</h2>
+        <button id="carrito-cerrar" class="carrito-cerrar" aria-label="Cerrar carrito">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div id="carrito-items" class="carrito-items"></div>
+
+    <div class="carrito-pie">
+        <div class="carrito-total">
+            <span>Total</span>
+            <strong id="carrito-total">S/ 0.00</strong>
+        </div>
+        <button id="carrito-comprar" class="carrito-comprar">Comprar</button>
+        <button id="carrito-vaciar" class="carrito-vaciar">Vaciar carrito</button>
+    </div>
+</aside>
+
+<!-- Mensajito "producto agregado" -->
+<div id="carrito-toast" class="carrito-toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="javaScript.js"></script>
+<script src="oferta.js"></script>
+<script src="productos-datos.js"></script>
+<script src="productos.js"></script>
+<script src="carrito.js"></script>
+
+</body>
+</html>

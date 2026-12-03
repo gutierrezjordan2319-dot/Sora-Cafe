@@ -1,0 +1,364 @@
+/* ESTILOS EXCLUSIVOS DE LA PÁGINA DE CONTACTO */
+
+/* ===== Contacto ===== */
+.contact-section .section-content {
+    margin-top: 40px;
+}
+
+.contact-section .contact-info-list .contact-info i {
+    width: 28px;
+    text-align: center;
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+}
+
+.contact-section .contact-form {
+    flex: 1;
+    max-width: 560px;
+}
+
+.form-mensaje {
+    margin-top: 14px;
+    font-weight: var(--font-weight-medium);
+}
+
+.form-mensaje.exito { color: #2e7d32; }
+.form-mensaje.error { color: #c0392b; }
+
+/* ===== Mapa ===== */
+.mapa-section {
+    padding: 30px 0 80px;
+    background: var(--white-color);
+}
+
+.mapa-contenedor {
+    margin-top: 40px;
+    overflow: hidden;
+    line-height: 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.mapa-contenedor iframe {
+    width: 100%;
+    height: 450px;
+    border: 0;
+}
+
+.mapa-acciones {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.mapa-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    color: var(--white-color);
+    background: var(--secondary-color);
+    border-radius: var(--border-radius-m);
+    font-weight: var(--font-weight-medium);
+    transition: 0.3s ease;
+}
+
+.mapa-boton:hover {
+    background: var(--primary-color);
+}
+
+/* ===== Comentarios ===== */
+.comentarios-section {
+    padding: 30px 0 90px;
+    background: var(--light-pink-color);
+}
+
+.comentarios-subtitulo {
+    margin-top: 10px;
+    text-align: center;
+    color: #666;
+}
+
+.comentarios-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 35px;
+    margin-top: 40px;
+    align-items: start;
+}
+
+.comentario-form {
+    padding: 25px;
+    background: var(--white-color);
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.comentario-form h3 {
+    margin-bottom: 18px;
+    font-size: var(--font-size-l);
+}
+
+.comentario-form .form-input {
+    width: 100%;
+    height: 50px;
+    padding: 0 12px;
+    margin-bottom: 16px;
+    outline: none;
+    background: var(--white-color);
+    border: 1px solid var(--medium-gray-color);
+    border-radius: var(--border-radius-s);
+    font-size: var(--font-size-n);
+}
+
+.comentario-form textarea.form-input {
+    height: 110px;
+    padding: 12px;
+    resize: vertical;
+}
+
+.comentario-form .form-input:focus {
+    border-color: var(--secondary-color);
+}
+
+.estrellas-input {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.estrellas-input button {
+    color: var(--medium-gray-color);
+    font-size: 1.6rem;
+    transition: 0.2s ease;
+}
+
+.estrellas-input button.activa {
+    color: var(--primary-color);
+}
+
+.estrellas-input button:hover {
+    transform: scale(1.15);
+}
+
+.comentario-boton {
+    width: 100%;
+    height: 48px;
+    color: var(--white-color);
+    background: var(--secondary-color);
+    border-radius: var(--border-radius-m);
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-semibold);
+    transition: 0.3s ease;
+}
+
+.comentario-boton:hover {
+    background: var(--primary-color);
+}
+
+.comentarios-resumen {
+    margin-bottom: 15px;
+    font-weight: var(--font-weight-medium);
+}
+
+.comentarios-resumen strong {
+    color: var(--secondary-color);
+    font-size: var(--font-size-l);
+}
+
+.comentarios-lista {
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 4px 6px 4px 0;
+}
+
+.comentario {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding: 16px;
+    background: var(--white-color);
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.comentario-avatar {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-color);
+    background: var(--primary-color);
+    border-radius: var(--border-radius-circle);
+    font-size: var(--font-size-l);
+    font-weight: var(--font-weight-bold);
+}
+
+.comentario-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.comentario-cabecera h4 {
+    margin: 0;
+    font-size: var(--font-size-m);
+}
+
+.comentario-estrellas {
+    color: var(--primary-color);
+    letter-spacing: 2px;
+}
+
+.comentario-fecha {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.comentario p {
+    margin: 8px 0 0;
+    color: #444;
+    word-break: break-word;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 900px) {
+    .contact-section .contact-form {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .contact-section .contact-info-list {
+        width: 100%;
+    }
+
+    .comentarios-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== CONTACTO: DATOS + FORMULARIO + MAPA ===== */
+
+/* Quita el "lado a lado" antiguo; ahora se ordena por filas */
+.contact-section .section-content.contacto-contenedor {
+    display: block;
+}
+
+/* Fila de 4 tarjetas con los datos */
+.contacto-datos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.contact-section .contact-info-list.contacto-datos .contact-info {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+    padding: 22px 16px;
+    text-align: center;
+    font-size: var(--font-size-n);
+    background: var(--white-color);
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.contact-section .contact-info-list.contacto-datos .contact-info i {
+    font-size: 1.7rem;
+}
+
+/* Formulario | Mapa: dos columnas iguales y de la misma altura */
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.contact-section .contacto-grid .contact-form {
+    width: 100%;
+    max-width: none;
+    padding: 28px;
+    background: var(--white-color);
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+}
+
+/* Mapa: ocupa todo el alto sobrante, con el botón debajo */
+.contacto-mapa {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.mapa-contenedor {
+    position: relative;
+    flex: 1;
+    min-height: 380px;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.mapa-contenedor iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.mapa-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 28px;
+    color: var(--white-color);
+    background: var(--secondary-color);
+    border-radius: var(--border-radius-m);
+    font-weight: var(--font-weight-medium);
+    transition: 0.3s ease;
+}
+
+.mapa-boton:hover {
+    background: var(--primary-color);
+}
+
+/* Comentarios en fondo blanco para separarlo de Contacto */
+.comentarios-section {
+    background: var(--white-color);
+}
+
+.comentario-form,
+.comentario {
+    background: var(--light-pink-color);
+    box-shadow: none;
+}
+
+/* Responsive */
+@media screen and (max-width: 900px) {
+    .contacto-datos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contacto-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa-contenedor {
+        min-height: 320px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .contacto-datos {
+        grid-template-columns: 1fr;
+    }
+}

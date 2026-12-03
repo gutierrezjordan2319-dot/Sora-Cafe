@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script>
+            if (sessionStorage.getItem("adminSora") === "true") {
+                document.documentElement.classList.add("con-sesion");
+            }
+        </script>
+
+        <title>Administrador - Sora Café</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="Stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+        <link rel="Stylesheet" href="estilo.css">
+        <link rel="Stylesheet" href="login.css">
+        <link rel="shortcut icon" href="imagenes/logo.png" type="image/x-icon">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+    <body>
+        <!--encabezado-->
+        <header>
+            <nav class="navbar section-content">
+                <a href="index.html" class="nav-logo">
+                    <img src="imagenes/logo.png" alt="Logo" class="logo">
+                    <h2 class="logo-text"> Sora Café</h2>
+                </a>
+                <ul class="nav-menu">
+                    <button id="menu-close-button" class="fas fa-times"></button>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="producto.html" class="nav-link">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Nosotros.html" class="nav-link">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contacto.html" class="nav-link">Contacto</a>
+                    </li>
+                </ul>
+                <div class="nav-acciones">
+                    <button id="menu-open-button" class="fas fa-bars"></button>
+                    <a href="login.html" class="admin-boton activo" aria-label="Administrador" title="Administrador">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- VISTA 1: Inicio de sesión -->
+            <section class="login-section" id="vistaLogin">
+                <div class="login-card">
+                    <img src="imagenes/logo.png" alt="Logo Sora Café" class="login-logo">
+                    <h1 class="login-titulo">Acceso administrador</h1>
+                    <p class="login-subtitulo">Ingresa tus credenciales para continuar</p>
+
+                    <form id="formLogin" class="login-form" novalidate>
+                        <label for="loginUsuario">Usuario</label>
+                        <div class="login-campo">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="loginUsuario" placeholder="Tu usuario" autocomplete="username" maxlength="40">
+                        </div>
+
+                        <label for="loginClave">Contraseña</label>
+                        <div class="login-campo">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="loginClave" placeholder="Tu contraseña" autocomplete="current-password" maxlength="60">
+                            <button type="button" id="verClave" class="login-ojo" aria-label="Mostrar contraseña">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <button type="submit" class="login-boton">Iniciar sesión</button>
+                        <p id="mensajeLogin" class="login-mensaje" role="alert"></p>
+                    </form>
+
+                    <a href="index.html" class="login-volver">
+                        <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+                    </a>
+                </div>
+            </section>
+
+            <!-- VISTA 2: Panel de administrador (CRUD de productos) -->
+            <section class="crud-section" id="vistaAdmin">
+                <div class="section-content crud-contenido">
+
+                    <div class="crud-cabecera">
+                        <div>
+                            <h1>Gestión de productos</h1>
+                            <p>Bienvenido, <strong id="adminUsuario">Administrador</strong>. Agrega, edita o elimina los productos del catálogo.</p>
+                        </div>
+                        <div class="crud-cabecera-botones">
+                            <button type="button" id="btnNuevo" class="crud-boton principal">
+                                <i class="fa-solid fa-plus"></i> Nuevo producto
+                            </button>
+                            <button type="button" id="btnSalir" class="crud-boton secundario">
+                                <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resumen -->
+                    <div class="crud-resumen">
+                        <article class="crud-card">
+                            <i class="fa-solid fa-mug-hot"></i>
+                            <div>
+                                <span class="crud-card-numero" id="crudResTotal">0</span>
+                                <span class="crud-card-texto">Productos</span>
+                            </div>
+                        </article>
+                        <article class="crud-card">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <div>
+                                <span class="crud-card-numero" id="crudResCategorias">0</span>
+                                <span class="crud-card-texto">Categorías</span>
+                            </div>
+                        </article>
+                        <article class="crud-card">
+                            <i class="fa-solid fa-coins"></i>
+                            <div>
+                                <span class="crud-card-numero" id="crudResPromedio">—</span>
+                                <span class="crud-card-texto">Precio promedio</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Buscar y filtrar -->
+                    <div class="crud-herramientas">
+                        <div class="crud-buscar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="crudBuscar" placeholder="Buscar por nombre o código">
+                        </div>
+                        <select id="crudFiltroCategoria">
+                            <option value="">Todas las categorías</option>
+                        </select>
+                        <button type="button" id="btnRestablecer" class="crud-boton secundario">
+                            <i class="fa-solid fa-rotate-left"></i> Restablecer catálogo
+                        </button>
+                    </div>
+
+                    <p id="crudMensaje" class="crud-mensaje" role="status"></p>
+
+                    <!-- Tabla -->
+                    <div class="crud-tabla-contenedor">
+                        <table class="crud-tabla">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="crudTabla"></tbody>
+                        </table>
+                    </div>
+                    <p id="crudContador" class="crud-contador"></p>
+
+                    <!-- Gráfico de líneas de ventas -->
+                    <section class="ventas-section" aria-labelledby="ventasTitulo">
+                        <div class="ventas-cabecera">
+                            <div>
+                                <h2 id="ventasTitulo">Reporte de ventas y gastos</h2>
+                            </div>
+                            <span class="ventas-etiqueta"><i class="fa-solid fa-chart-line"></i> Año 2026</span>
+                        </div>
+                        <div class="ventas-grafico">
+                            <canvas id="graficoVentas" aria-label="Gráfico de líneas de ventas y gastos en porcentaje" role="img"></canvas>
+                        </div>
+                    </section>
+
+                    <section class="ventas-section productos-porcentaje-section" aria-labelledby="productosPorcentajeTitulo">
+                        <div class="ventas-cabecera">
+                            <div>
+                                <h2 id="productosPorcentajeTitulo">Porcentaje mínimo y máximo por producto</h2>
+                            </div>
+                            <span class="ventas-etiqueta"><i class="fa-solid fa-chart-area"></i> Por producto</span>
+                        </div>
+                        <div class="ventas-grafico ventas-grafico-productos">
+                            <canvas id="graficoProductos" aria-label="Gráfico de porcentajes mínimos y máximos por producto" role="img"></canvas>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- Ventana para crear / editar -->
+            <dialog id="crudModal" class="crud-modal">
+                <form id="crudForm" class="crud-form" novalidate>
+                    <div class="crud-modal-cabecera">
+                        <h2 id="crudModalTitulo">Nuevo producto</h2>
+                        <button type="button" id="crudCerrarModal" aria-label="Cerrar">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="crudCodigo">
+
+                    <div class="crud-campo">
+                        <label for="crudNombre">Nombre</label>
+                        <input type="text" id="crudNombre" maxlength="50" placeholder="Ej. Café Moka">
+                    </div>
+
+                    <div class="crud-fila">
+                        <div class="crud-campo">
+                            <label for="crudCategoriaForm">Categoría</label>
+                            <input type="text" id="crudCategoriaForm" list="listaCategorias" maxlength="25" placeholder="Ej. Café">
+                            <datalist id="listaCategorias"></datalist>
+                        </div>
+                        <div class="crud-campo">
+                            <label for="crudPrecio">Precio (S/)</label>
+                            <input type="number" id="crudPrecio" min="0.1" step="0.10" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="crud-campo">
+                        <label for="crudDescripcion">Descripción</label>
+                        <textarea id="crudDescripcion" rows="3" maxlength="160" placeholder="Describe el producto"></textarea>
+                    </div>
+
+                    <div class="crud-campo">
+                        <label for="crudImagen">Imagen (ruta de tu carpeta)</label>
+                        <input type="text" id="crudImagen" placeholder="imagenes/latte.jpg">
+
+                        <label class="crud-subir" for="crudArchivo">
+                            <i class="fa-solid fa-upload"></i> O sube una imagen
+                        </label>
+                        <input type="file" id="crudArchivo" accept="image/*" hidden>
+
+                        <img id="crudVista" class="crud-vista" alt="Vista previa" hidden>
+                    </div>
+
+                    <p id="crudError" class="login-mensaje error" role="alert"></p>
+
+                    <div class="crud-modal-botones">
+                        <button type="button" id="crudCancelar" class="crud-boton secundario">Cancelar</button>
+                        <button type="submit" class="crud-boton principal">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar
+                        </button>
+                    </div>
+                </form>
+            </dialog>
+
+           
+        </main>
+
+        <!-- Pie de página -->
+        <footer class="footer-section">
+            <div class="section-content">
+                <a href="https://www.utp.edu.pe/">
+                    <img src="imagenes/logo utp.png" alt="Logo UTP" class="footer-logo">
+                </a>
+                <a href="https://www.starbucks.pe/">
+                    <img src="imagenes/logo1.png" alt="Logo" class="footer-logo">
+                </a>
+                <a href="https://cafeteria.pe/">
+                    <img src="imagenes/logo2.png" alt="Logo" class="footer-logo">
+                </a>
+                <p class="copuright-text">Contacto: U24227403@utp.edu.pe</p>
+                <p class="copuright-text">© 2026 Sora Cafe</p>
+                <div class="social-link-list">
+                    <a href="https://www.facebook.com/" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://x.com/home" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+                <p class="policy-text">
+                    <a href="https://cafeteriainternacional.com/politica-de-privacidad/">Política de privacidad</a>
+                </p>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <script src="javaScript.js"></script>
+        <script src="productos-datos.js"></script>
+        <script src="crud-productos.js"></script>
+        <script src="grafico-ventas.js"></script>
+        <script src="login.js"></script>
+    </body>
+</html>
