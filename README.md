@@ -2,6 +2,8 @@
 
 Sitio web de una cafetería desarrollado con **HTML, CSS y JavaScript**. Presenta los productos de la cafetería, ofertas navideñas, un carrito de compras y un panel de administrador para gestionar productos.
 
+**Demo en línea** (https://gutierrezjordan2319-dot.github.io/Sora-Cafe/)
+
 ## Secciones del sitio
 
 | Página | Archivo | Descripción |
@@ -31,7 +33,7 @@ Sitio web de una cafetería desarrollado con **HTML, CSS y JavaScript**. Present
 1. Clona el repositorio o descarga el ZIP:
 
    ```bash
-   git clone https://github.com/gutierrezjordan2319-dot/Proyecto_Cafeteria.git
+   git clone https://github.com/gutierrezjordan2319-dot/Sora-Cafe.git
    ```
 
 2. Abre la carpeta del proyecto.
