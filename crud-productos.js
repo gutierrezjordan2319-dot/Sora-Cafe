@@ -1,5 +1,4 @@
-// ===== CRUD DE PRODUCTOS - Sora Café =====
-// Usa las funciones de productos-datos.js
+
 
 let listaCrud = leerProductos();   // lista de productos en pantalla
 let imagenSubida = "";             // imagen subida desde el computador (si hay)
